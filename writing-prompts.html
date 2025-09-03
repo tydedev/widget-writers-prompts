@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Writing Prompt Widget</title>
+    <style>
+      /* Base styles */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        text-align: center;
+        padding: 20px;
+        background: #f5f5f5;
+        color: #111;
+        transition: background 0.3s, color 0.3s;
+        min-width: 280px;
+        min-height: 150px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+      }
+
+      #prompt {
+        font-size: 1.2em;
+        margin: 15px 0;
+        line-height: 1.4em;
+        max-width: 90%;
+      }
+
+      button {
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 5px;
+        border: 1px solid #888;
+        background: #fff;
+        color: #111;
+        font-weight: bold;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      button:hover {
+        background: #e0e0e0;
+      }
+
+      /* Dark mode */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #111;
+          color: #f5f5f5;
+        }
+        button {
+          background: #333;
+          color: #f5f5f5;
+          border: 1px solid #666;
+        }
+        button:hover {
+          background: #444;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="prompt">Click "New Prompt" to get inspired!</div>
+    <button onclick="newPrompt()">New Prompt</button>
+
+    <script>
+      // Array of prompts
+      const prompts = [
+        "Write a story that starts with someone waking up in a strange place.",
+      ];
+
+      // Function to display a random prompt
+      function newPrompt() {
+        const index = Math.floor(Math.random() * prompts.length);
+        document.getElementById("prompt").textContent = prompts[index];
+      }
+    </script>
+  </body>
+</html>
