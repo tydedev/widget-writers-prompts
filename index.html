@@ -2,17 +2,23 @@
 <html lang="en">
   <head>
     <link href="https://fonts.googleapis.com/css?family=Inter:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Writing Prompt Widget</title>
     
 <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 body {
   font-family: "Inter", sans-serif;
   text-align: center;
-  padding: 20px;
   background: transparent;
   color: #111;
+  width: 100%;
   min-width: 300px;
   min-height: 200px;
   display: flex;
@@ -21,22 +27,18 @@ body {
   box-sizing: border-box;
 }
 
+
 .widget-container {
   background: #fff;
   border-radius: 12px;
   padding: 25px;
   box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-  max-width: 400px;
-  width: 90%;
+  width: 99%; 
   transition: background 0.3s, color 0.3s;
+  box-sizing: border-box; 
 }
 
-h3 {
-  margin-bottom: 20px;
-  font-size: 1.4em;
-}
 
-/* Minimal select e pulsante senza outline */
 select, button {
   appearance: none;
   -webkit-appearance: none;
@@ -52,6 +54,18 @@ select, button {
   font-family: inherit;
 }
 
+button {
+  padding: 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 5px;
+}
+
+button .icon {
+  color: #333;
+  font-size: large;
+}
 select:hover, button:hover {
   background: #ddd;
 }
@@ -61,7 +75,7 @@ select:focus, button:focus {
 }
 
 #prompt {
-  font-size: 1.2em;
+  font-size: 1em;
   line-height: 1.5em;
   padding: 20px;
   border-radius: 12px;
@@ -107,7 +121,7 @@ select:focus, button:focus {
       <option value="romance">Romance</option>
       <option value="everyday">Everyday Life</option>
     </select>
-    <button onclick="newPrompt()">New Prompt</button>
+    <button onclick="newPrompt()"><span class="fa-solid fa-square-plus icon"></span> <span>New Prompt</span></button>
     </div>
     <div id="prompt">Click "New Prompt" to get inspired!</div>
   </div>
