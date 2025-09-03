@@ -1,89 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <link href="https://fonts.googleapis.com/css?family=Inter:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic" rel="stylesheet" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Writing Prompt Widget</title>
-    <style>
-      /* Base styles */
-      body {
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        text-align: center;
-        padding: 20px;
-        background: #f5f5f5;
-        color: #111;
-        transition: background 0.3s, color 0.3s;
-        min-width: 280px;
-        min-height: 150px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        box-sizing: border-box;
-      }
+    
+<style>
+body {
+  font-family: "Inter", sans-serif;
+  text-align: center;
+  padding: 20px;
+  background: transparent;
+  color: #111;
+  min-width: 300px;
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
 
-      #prompt {
-        font-size: 1.2em;
-        margin: 15px 0;
-        line-height: 1.4em;
-        max-width: 90%;
-      }
+.widget-container {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  max-width: 400px;
+  width: 90%;
+  transition: background 0.3s, color 0.3s;
+}
 
-      button {
-        padding: 10px 20px;
-        cursor: pointer;
-        border-radius: 5px;
-        border: 1px solid #888;
-        background: #fff;
-        color: #111;
-        font-weight: bold;
-        transition: background 0.2s, color 0.2s;
-      }
+h3 {
+  margin-bottom: 20px;
+  font-size: 1.4em;
+}
 
-      button:hover {
-        background: #e0e0e0;
-      }
+/* Minimal select e pulsante senza outline */
+select, button {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: #eee;
+  color: #111;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 20px;
+  font-family: inherit;
+}
 
-      /* Dark mode */
-      @media (prefers-color-scheme: dark) {
-        body {
-          background: #111;
-          color: #f5f5f5;
-        }
-        button {
-          background: #333;
-          color: #f5f5f5;
-          border: 1px solid #666;
-        }
-        button:hover {
-          background: #444;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div id="prompt">Click "New Prompt" to get inspired!</div>
+select:hover, button:hover {
+  background: #ddd;
+}
+
+select:focus, button:focus {
+  outline: none;
+}
+
+#prompt {
+  font-size: 1.2em;
+  line-height: 1.5em;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f9f9f9;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: start;
+  gap: 10px;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .widget-container {
+    background: #222;
+    color: #f5f5f5;
+  }
+  select, button {
+    background: #333;
+    color: #f5f5f5;
+  }
+  select:hover, button:hover {
+    background: #444;
+  }
+  #prompt {
+    background: #111;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+}
+</style>
+
+<body>
+  <div class="widget-container">
+    <div class="btn-container">
+    <select id="theme">
+      <option value="all">All</option>
+      <option value="horror">Horror</option>
+      <option value="fantasy">Fantasy</option>
+      <option value="sciFi">Sci-Fi</option>
+      <option value="romance">Romance</option>
+      <option value="everyday">Everyday Life</option>
+    </select>
     <button onclick="newPrompt()">New Prompt</button>
+    </div>
+    <div id="prompt">Click "New Prompt" to get inspired!</div>
+  </div>
 
     <script>
-      // Array of prompts
-      const prompts = [
-        "Write a story that starts with someone waking up in a strange place.",
-        "Describe a world where dreams can be bought and sold.",
-        "A character finds a letter from their future self.",
-        "Write a dialogue between two characters who can't speak the same language.",
-        "Write a story in which the protagonist loses something valuable and must find it in an unusual way.",
-        "A mysterious object appears on your character's doorstep.",
-        "Imagine a world where people communicate only through music.",
-        "Write a story set entirely during a blackout.",
-        "A character discovers a hidden room in their home.",
-        "Invent a new holiday and describe how people celebrate it.",
-      ];
+      const prompts = {
+        horror: [
+          /* 40 horror prompts */
+          "You wake up in a room with no doors or windows.",
+          "A mysterious voice whispers your name from the darkness.",
+          "You find a diary with events that haven't happened yet.",
+          "A town disappears overnight, and no one remembers it.",
+          "Write about a character trapped in their own nightmare.",
+          "Your reflection in the mirror starts moving independently.",
+          "A child’s imaginary friend becomes terrifyingly real.",
+          "A stranger leaves a package at your door with cryptic instructions.",
+          "You hear footsteps following you, but no one is there.",
+          "A cursed object brings misfortune to anyone who touches it.",
+          "You wake to find everyone else frozen in time.",
+          "A message appears on your phone from someone who died years ago.",
+          "You hear voices through the walls, speaking your darkest secrets.",
+          "A mask you put on changes your personality permanently.",
+          "A figure stands outside your window every night, watching.",
+          "Write about a haunted house that rearranges itself.",
+          "A character receives letters from the future, predicting death.",
+          "You find a hidden room in your new house filled with shadows.",
+          "A photograph shows something impossible that shouldn’t exist.",
+          "A character is trapped in a repeating day with escalating horror.",
+          "Someone is living in your house while you sleep.",
+          "The dead are slowly returning to communicate a warning.",
+          "Your dreams are being recorded by an unknown entity.",
+          "A mirror shows another version of the world.",
+          "A mysterious song plays at the same time every night.",
+          "Your pet starts behaving like another person.",
+          "A character finds their doppelgänger stalking them.",
+          "You receive a call from a number that doesn't exist.",
+          "An abandoned asylum hides a secret society.",
+          "A character wakes up with a face that isn’t theirs.",
+          "A letter warns of impending doom, but no sender.",
+          "A shadow follows your character everywhere they go.",
+          "Write about a character who hears whispers from the dead.",
+          "A character wakes to find their loved ones acting strangely.",
+          "A dark figure leaves cryptic symbols around town.",
+          "A character inherits a mansion with a terrible secret.",
+          "Strange creatures appear only at night and vanish by day.",
+          "A character finds old videotapes revealing impossible events.",
+          "An object repeatedly moves locations without explanation.",
+        ],
+        fantasy: [
+          /* 40 fantasy prompts */
+          "A magical portal appears in your backyard.",
+          "A character discovers they can speak to animals.",
+          "A kingdom is ruled by creatures made of light.",
+          "Write about a quest to retrieve a lost artifact.",
+          "A magical curse turns words into physical objects.",
+          "A character must find a legendary sword hidden in plain sight.",
+          "You discover a city floating in the clouds.",
+          "A character learns they are the last dragon rider.",
+          "A magical library contains books that write themselves.",
+          "Write about a world where seasons are controlled by humans.",
+          "A character can enter paintings and explore them.",
+          "An enchanted forest hides creatures no one has seen.",
+          "A mystical creature grants wishes but in twisted ways.",
+          "You inherit a cloak that grants invisibility with a cost.",
+          "A character can manipulate time for short bursts.",
+          "A city lives entirely underground, hidden from the surface.",
+          "A character is chosen by a sentient sword.",
+          "A portal to another world opens in a mundane object.",
+          "A character discovers a hidden talent for elemental magic.",
+          "The stars in the sky are actually messages from another realm.",
+          "A village celebrates a festival for creatures of myth.",
+          "A character wakes up with wings they cannot control.",
+          "A magical potion has unpredictable side effects.",
+          "Write about a kingdom where music is literal magic.",
+          "A map reveals paths that don't exist in reality.",
+          "A character is trapped in a painting and must escape.",
+          "A magical duel reveals hidden truths about the world.",
+          "A cursed crown changes its wearer’s mind.",
+          "A character befriends a mythical creature no one believes exists.",
+          "An ancient spellbook chooses its reader.",
+          "A magical marketplace appears only at night.",
+          "A character discovers a sentient forest that speaks.",
+          "A legendary creature seeks help from a human.",
+          "A magical artifact forces the user to confront fears.",
+          "A character must solve riddles to unlock hidden powers.",
+          "A magical duel ends with a surprising twist.",
+          "A city changes its layout magically every week.",
+          "A character accidentally switches lives with a magical being.",
+          "An enchanted mirror shows alternative realities.",
+        ],
+        sciFi: [
+          /* 40 sci-fi prompts */
+          "A character wakes up on a spaceship with no memory.",
+          "Earth receives a message from an intelligent alien species.",
+          "Humans can upload consciousness to a digital world.",
+          "A robot develops emotions and questions its purpose.",
+          "A colony on Mars faces mysterious sabotage.",
+          "A time traveler must fix a mistake in history without being noticed.",
+          "Write about a society controlled entirely by AI.",
+          "A character discovers a hidden planet in our solar system.",
+          "Genetic experiments go horribly wrong in a lab.",
+          "A device allows people to live in virtual realities permanently.",
+          "Write about a world where humans can breathe underwater.",
+          "Aliens integrate secretly into human society.",
+          "A spaceship crew discovers an abandoned alien vessel.",
+          "A character wakes up in a future where Earth is unrecognizable.",
+          "A device can read thoughts, but only partially.",
+          "A planet has unusual physics affecting time and gravity.",
+          "A character discovers a wormhole in their backyard.",
+          "Humans make contact with a sentient star.",
+          "A scientist accidentally clones themselves multiple times.",
+          "Robots start replacing humans in creative professions.",
+          "A character receives instructions from the future self.",
+          "An interstellar message reveals a hidden war.",
+          "AI governs a city with benevolent but strict laws.",
+          "A satellite discovers a mysterious signal on Earth.",
+          "A character explores a planet with no gravity.",
+          "A virus spreads through technology itself.",
+          "Write about a society where memories can be traded.",
+          "Humans encounter creatures that manipulate time.",
+          "A spaceship lands on an impossible planet.",
+          "A new technology predicts crimes before they happen.",
+          "A character meets their clone from an alternate timeline.",
+          "AI begins creating its own civilization.",
+          "A character must navigate a world entirely under surveillance.",
+          "A spacecraft crew experiences strange hallucinations.",
+          "Time loops trap a planet in a repeating cycle.",
+          "A new element changes the rules of physics.",
+          "Humans discover a portal to multiple parallel universes.",
+          "A character communicates with a machine that claims to be alive.",
+          "Space travelers encounter a ship with no crew but messages.",
+          "Write about a futuristic society with no concept of death.",
+        ],
+        romance: [
+          /* 40 romance prompts */
+          "Two strangers meet in an elevator during a blackout.",
+          "A love letter is delivered decades late.",
+          "A character falls for someone who exists only in virtual reality.",
+          "Write about a romance that blooms in an abandoned library.",
+          "A misunderstanding threatens a long-standing friendship.",
+          "Two rival chefs fall in love while competing.",
+          "A character reconnects with a childhood crush.",
+          "A love story unfolds through anonymous notes.",
+          "Someone receives a text from an unknown admirer.",
+          "A character falls in love with someone who cannot speak.",
+          "Two people meet while stranded in a remote place.",
+          "A chance encounter at a café changes everything.",
+          "A character discovers love letters meant for someone else.",
+          "Long-distance love faces unexpected challenges.",
+          "A character is reunited with a lost love after years.",
+          "Love develops between coworkers in a quirky office.",
+          "A character learns someone has been secretly helping them.",
+          "Two people bond over a shared hobby.",
+          "A wedding brings together unexpected couples.",
+          "A character falls for someone from a different era.",
+          "A secret admirer leaves clues around the city.",
+          "Two people meet during a festival and sparks fly.",
+          "A character must decide between love and duty.",
+          "Romance blossoms during a shared adventure.",
+          "A love story develops entirely through letters.",
+          "Two strangers help each other survive a disaster.",
+          "A character unexpectedly falls in love with their rival.",
+          "A reunion sparks old feelings.",
+          "Love grows between neighbors who never met.",
+          "A character discovers romance in an unexpected place.",
+          "Two people find each other via a mistaken identity.",
+          "A relationship begins online and blossoms in real life.",
+          "A character falls in love with someone mysterious.",
+          "Love emerges through music and dance.",
+          "A romantic gesture goes hilariously wrong.",
+          "Two people share a secret that brings them closer.",
+          "A story of unrequited love finally resolving.",
+          "A character helps someone in need and discovers love.",
+          "A long-standing friendship turns romantic.",
+        ],
+        everyday: [
+          /* 40 everyday life prompts */
+          "Write about a day in the life of someone who wakes up late.",
+          "A character loses something trivial but important.",
+          "Describe an ordinary conversation that changes everything.",
+          "A character tries a new hobby and discovers a hidden talent.",
+          "Write about a neighborhood rumor that turns out to be true.",
+          "A simple act of kindness changes a stranger’s day.",
+          "A character helps someone in need and learns a secret.",
+          "Describe a typical morning from the perspective of a cat.",
+          "A character finds a forgotten item that sparks memories.",
+          "Write about a mundane task that turns into an adventure.",
+          "A character encounters a stranger who changes their perspective.",
+          "A small mistake leads to a funny chain of events.",
+          "Write about the chaos of a crowded marketplace.",
+          "A character explores a forgotten part of their town.",
+          "Describe a day when everything goes slightly wrong.",
+          "A minor inconvenience turns into an unexpected adventure.",
+          "Write about a character preparing for a special event.",
+          "A character learns a small life hack that changes their routine.",
+          "A community event brings neighbors together.",
+          "A character discovers hidden beauty in a mundane place.",
+          "Write about a morning ritual that goes awry.",
+          "A character helps a stranger and finds friendship.",
+          "Describe an unusual commute to work or school.",
+          "A day spent indoors turns surprisingly memorable.",
+          "A character notices something odd in their usual path.",
+          "Write about an accidental meeting with someone from the past.",
+          "A small pet causes unexpected chaos.",
+          "A character finds humor in an otherwise boring day.",
+          "A neighborhood secret is revealed during a routine day.",
+          "Write about preparing a simple meal and the surprises that follow.",
+          "A character stumbles upon a local festival or fair.",
+          "Describe an unexpected act of generosity.",
+          "A minor argument teaches a bigger lesson.",
+          "Write about a rainy day and unexpected adventures.",
+          "A character finds inspiration in everyday sights.",
+          "A small gift or gesture creates a big impact.",
+          "Write about a family tradition from a new perspective.",
+          "A chance meeting sparks a friendship.",
+          "A character discovers hidden charm in familiar places.",
+          "Write about a daily routine disrupted in a humorous way.",
+        ],
+      };
 
-      // Function to display a random prompt
       function newPrompt() {
-        const index = Math.floor(Math.random() * prompts.length);
-        document.getElementById("prompt").textContent = prompts[index];
+        const theme = document.getElementById("theme").value;
+        let pool;
+        if (theme === "all") {
+          pool = Object.values(prompts).flat();
+        } else {
+          pool = prompts[theme];
+        }
+        const index = Math.floor(Math.random() * pool.length);
+        document.getElementById("prompt").textContent = pool[index];
       }
     </script>
   </body>
